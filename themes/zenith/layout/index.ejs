@@ -1,0 +1,101 @@
+<%
+const posts = page.posts ? page.posts.toArray() : [];
+const latest = posts[0];
+const recentPosts = posts.slice(0, 6);
+const categories = site.categories ? site.categories.toArray().slice(0, 6) : [];
+const tags = site.tags ? site.tags.toArray().slice(0, 10) : [];
+%>
+
+<section class="home-hero">
+  <div class="home-hero-copy">
+    <p class="section-kicker">CHENYS BLOG</p>
+    <h1><%= config.title %></h1>
+    <p class="home-summary"><%= config.description %></p>
+    <div class="hero-links">
+      <a class="button button-primary" href="<%- url_for('/archives') %>">查看文章</a>
+      <a class="button button-secondary" href="<%- url_for('/about') %>">关于我</a>
+    </div>
+  </div>
+
+  <aside class="home-hero-panel">
+    <p class="panel-label">最新文章</p>
+    <% if (latest) { %>
+      <h2><a href="<%- url_for(latest.path) %>"><%= latest.title %></a></h2>
+      <p><%= strip_html(latest.excerpt || latest.content).slice(0, 120) %>...</p>
+      <div class="panel-meta">
+        <span><%= date(latest.date, 'YYYY.MM.DD') %></span>
+        <% if (latest.categories && latest.categories.length) { %>
+          <span><%= latest.categories.first().name %></span>
+        <% } %>
+      </div>
+    <% } else { %>
+      <h2>还没有文章</h2>
+      <p>文章发布后会显示在这里。</p>
+    <% } %>
+  </aside>
+</section>
+
+<section class="home-main">
+  <div class="content-column">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Recent Posts</p>
+        <h2>最近更新</h2>
+      </div>
+      <a class="section-link" href="<%- url_for('/archives') %>">查看全部</a>
+    </div>
+
+    <div class="post-list">
+      <% recentPosts.forEach(function(post) { %>
+        <article class="post-card">
+          <div class="post-meta">
+            <span><%= date(post.date, 'YYYY.MM.DD') %></span>
+            <% if (post.categories && post.categories.length) { %>
+              <span><%= post.categories.first().name %></span>
+            <% } %>
+          </div>
+          <h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3>
+          <p><%= strip_html(post.excerpt || post.content).slice(0, 140) %>...</p>
+          <a class="text-link" href="<%- url_for(post.path) %>">继续阅读</a>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+
+  <aside class="sidebar-column">
+    <section class="sidebar-card">
+      <p class="panel-label">分类</p>
+      <div class="token-list">
+        <% if (categories.length) { %>
+          <% categories.forEach(function(category) { %>
+            <a href="<%- url_for(category.path) %>"><%= category.name %></a>
+          <% }) %>
+        <% } else { %>
+          <span>暂无分类</span>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="sidebar-card">
+      <p class="panel-label">标签</p>
+      <div class="token-list">
+        <% if (tags.length) { %>
+          <% tags.forEach(function(tag) { %>
+            <a href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+          <% }) %>
+        <% } else { %>
+          <span>暂无标签</span>
+        <% } %>
+      </div>
+    </section>
+  </aside>
+</section>
+
+<% if (page.total > 1) { %>
+  <nav class="pager">
+    <%- paginator({
+      prev_text: '上一页',
+      next_text: '下一页'
+    }) %>
+  </nav>
+<% } %>

@@ -1,0 +1,25 @@
+<%
+const menu = theme.menu || {};
+const currentPath = page.path ? `/${page.path}` : '/';
+const normalizedCurrent = currentPath.endsWith('index.html') ? currentPath.replace('index.html', '') : currentPath;
+%>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="<%- url_for('/') %>">
+      <span class="brand-mark" aria-hidden="true">
+        <img class="brand-avatar-image" src="<%- url_for('/images/avatar-bear.png') %>" alt="">
+      </span>
+      <span class="brand-copy">
+        <strong><%= config.title %></strong>
+        <em><%= config.subtitle %></em>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <% for (const label in menu) { %>
+        <% const target = url_for(menu[label]); %>
+        <% const active = normalizedCurrent === target || (target !== '/' && normalizedCurrent.startsWith(target)); %>
+        <a class="topnav-link <%= active ? 'is-active' : '' %>" href="<%- target %>"><%= label %></a>
+      <% } %>
+    </nav>
+  </div>
+</header>

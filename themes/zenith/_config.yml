@@ -1,0 +1,15 @@
+menu:
+  首页: /
+  归档: /archives
+  关于: /about
+
+hero:
+  eyebrow: 陈玉澍的博客
+  title: 记录实验、部署与日常学习
+  description: 一个用于整理云计算课程实验、网站部署实践与个人笔记的静态博客站点。
+
+home_intro:
+  title: 关于这个站点
+  description: 这里收录课程实验、部署过程、阶段性总结与一些持续更新的学习记录。内容会以文章的方式逐步沉淀下来。
+
+footer_slogan: Notes on cloud computing, deployment, and learning in progress.

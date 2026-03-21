@@ -1,0 +1,33 @@
+<article class="article-shell">
+  <header class="article-header">
+    <p class="section-kicker">Article</p>
+    <h1><%= page.title %></h1>
+    <div class="article-meta">
+      <span><%= date(page.date, 'YYYY-MM-DD') %></span>
+      <% if (page.categories && page.categories.length) { %>
+        <span><%= page.categories.first().name %></span>
+      <% } %>
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <div class="article-body">
+      <%- page.content %>
+    </div>
+
+    <aside class="article-sidebar">
+      <section class="sidebar-card">
+        <p class="panel-label">标签</p>
+        <div class="token-list">
+          <% if (page.tags && page.tags.length) { %>
+            <% page.tags.each(function(tag) { %>
+              <a href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+            <% }) %>
+          <% } else { %>
+            <span>暂无标签</span>
+          <% } %>
+        </div>
+      </section>
+    </aside>
+  </div>
+</article>

@@ -1,0 +1,32 @@
+<section class="archive-shell">
+  <header class="article-header archive-header">
+    <p class="section-kicker">Archive</p>
+    <h1><%= page.title || '归档' %></h1>
+    <div class="article-meta">
+      <span><%= page.total %> 篇文章</span>
+    </div>
+  </header>
+
+  <div class="archive-list">
+    <% if (page.posts && page.posts.length) { %>
+      <% page.posts.each(function(post) { %>
+        <article class="archive-card">
+          <div class="archive-date"><%= date(post.date, 'YYYY.MM.DD') %></div>
+          <div class="archive-content">
+            <h2><a href="<%- url_for(post.path) %>"><%= post.title %></a></h2>
+            <p><%= strip_html(post.excerpt || post.content).slice(0, 120) %>...</p>
+          </div>
+        </article>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <% if (page.total > 1) { %>
+    <nav class="pager">
+      <%- paginator({
+        prev_text: '上一页',
+        next_text: '下一页'
+      }) %>
+    </nav>
+  <% } %>
+</section>

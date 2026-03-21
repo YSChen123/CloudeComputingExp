@@ -1,0 +1,14 @@
+<article class="article-shell page-shell">
+  <header class="article-header">
+    <p class="section-kicker">Page</p>
+    <h1><%= page.title %></h1>
+    <% if (page.date) { %>
+      <div class="article-meta">
+        <span><%= date(page.date, 'YYYY-MM-DD') %></span>
+      </div>
+    <% } %>
+  </header>
+  <div class="article-body article-body-single">
+    <%- page.content %>
+  </div>
+</article>

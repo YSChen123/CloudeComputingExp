@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <%- partial('partial/head') %>
+</head>
+<body class="page-<%= page.__page || 'default' %>">
+  <div class="site-shell">
+    <%- partial('partial/header') %>
+    <main class="site-main">
+      <%- body %>
+    </main>
+    <%- partial('partial/footer') %>
+  </div>
+  <script src="<%- url_for('/js/site.js') %>"></script>
+</body>
+</html>
