@@ -464,6 +464,60 @@ a {
   color: #f8fafc;
 }
 
+.article-body figure.highlight {
+  position: relative;
+  margin: 22px 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+}
+
+.article-body figure.highlight::before {
+  content: "";
+  display: block;
+  height: 40px;
+  background:
+    radial-gradient(circle at 20px 20px, #fb7185 0 5px, transparent 6px),
+    radial-gradient(circle at 40px 20px, #fbbf24 0 5px, transparent 6px),
+    radial-gradient(circle at 60px 20px, #34d399 0 5px, transparent 6px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.article-body figure.highlight table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.article-body figure.highlight .gutter {
+  display: none;
+}
+
+.article-body figure.highlight .code {
+  width: 100%;
+}
+
+.article-body figure.highlight pre {
+  margin: 0;
+  padding: 18px 20px 20px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.article-body figure.highlight .line {
+  display: block;
+  min-height: 1.75em;
+}
+
+.article-body figure.highlight.bash .line::before {
+  content: "$ ";
+  color: #60a5fa;
+  font-weight: 700;
+}
+
 .article-body blockquote {
   margin: 0;
   padding: 16px 18px;

@@ -109,7 +109,8 @@ npx hexo server
 
 在本地博客搭建完成并能够正常生成静态页面后，将整个项目上传到 GitHub 仓库，作为站点源码的托管位置。对应仓库为：
 
-```text
+```bash
+# GitHub 仓库地址
 https://github.com/YSChen123/CloudeComputingExp
 ```
 
@@ -169,7 +170,8 @@ https://github.com/YSChen123/CloudeComputingExp
 
 网站已经成功上线，并且可以通过以下地址访问：
 
-```text
+```bash
+# 在线访问地址
 https://chenys-blog.yschen383.workers.dev/
 ```
 
