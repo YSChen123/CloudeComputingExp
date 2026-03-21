@@ -444,6 +444,18 @@ a {
   color: #374151;
 }
 
+.article-body img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 760px);
+  height: auto;
+  margin: 20px auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  background: #fff;
+}
+
 .article-body pre {
   overflow: auto;
   padding: 18px 20px;
