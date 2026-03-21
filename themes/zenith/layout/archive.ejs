@@ -3,7 +3,7 @@
     <p class="section-kicker">Archive</p>
     <h1><%= page.title || '归档' %></h1>
     <div class="article-meta">
-      <span><%= page.total %> 篇文章</span>
+      <span><%= site.posts ? site.posts.length : 0 %> 篇文章</span>
     </div>
   </header>
 
